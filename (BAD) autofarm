@@ -1,0 +1,34 @@
+----------------------------------------------------
+-- SERVICES
+----------------------------------------------------
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local VIM = game:GetService("VirtualInputManager")
+
+----------------------------------------------------
+-- SETTINGS
+----------------------------------------------------
+local SitUp = true
+local PRESS_INTERVAL = 0.12 -- seconds (≈8 presses/sec)
+
+----------------------------------------------------
+-- KEY SPAM LOOP
+----------------------------------------------------
+task.spawn(function()
+    while SitUp do
+        VIM:SendKeyEvent(true, Enum.KeyCode.Z, false, game)
+        VIM:SendKeyEvent(false, Enum.KeyCode.Z, false, game)
+        task.wait(PRESS_INTERVAL)
+    end
+end)
+
+----------------------------------------------------
+-- EMERGENCY STOP (PRESS G)
+----------------------------------------------------
+UserInputService.InputBegan:Connect(function(input, gp)
+    if not gp and input.KeyCode == Enum.KeyCode.G then
+        SitUp = false
+        warn("SitUp spam stopped")
+    end
+end)
